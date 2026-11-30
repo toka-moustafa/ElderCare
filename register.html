@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ElderCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page register-page">
+
+    <main class="auth-container">
+
+        <!-- Welcome Section -->
+        <section class="auth-welcome">
+
+            <a href="index.html" class="logo auth-logo">
+                <span class="logo-icon">+</span>
+                <span>Elder<span>Care</span></span>
+            </a>
+
+            <div class="welcome-content">
+
+                <span class="auth-label">JOIN ELDERCARE</span>
+
+                <h1>
+                    Better care starts
+                    <span>with you.</span>
+                </h1>
+
+                <p>
+                    Join a connected care experience designed to
+                    support older adults and bring families closer
+                    to the care that matters.
+                </p>
+
+                <div class="welcome-note">
+                    <span>♡</span>
+                    <div>
+                        <strong>Your care. Your people. Your peace of mind.</strong>
+                        <small>Let's make everyday care easier together.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="welcome-decoration decoration-a"></div>
+            <div class="welcome-decoration decoration-b"></div>
+
+            <p class="welcome-footer">
+                © 2026 ElderCare. All rights reserved.
+            </p>
+
+        </section>
+
+
+        <!-- Registration Form -->
+        <section class="auth-form-section">
+
+            <div class="auth-form-wrapper register-form-wrapper">
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+                <div class="form-heading">
+                    <span class="section-label">CREATE YOUR ACCOUNT</span>
+
+                    <h2>Get Started!</h2>
+
+                    <p>
+                        Fill in your information to join ElderCare.
+                    </p>
+                </div>
+
+
+                <form id="registerForm">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                            minlength="3"
+                        >
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- Account Type -->
+                    <div class="form-group">
+                        <label for="accountType">I am registering as</label>
+
+                        <select
+                            id="accountType"
+                            name="accountType"
+                            required
+                        >
+                            <option value="" disabled selected>
+                                Select account type
+                            </option>
+
+                            <option value="senior">Senior</option>
+                            <option value="family">Family Member</option>
+                            <option value="caregiver">Caregiver</option>
+                        </select>
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="registerPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="input-hint">
+                            Use at least 8 characters.
+                        </small>
+                    </div>
+
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Terms -->
+                    <label class="terms-option">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                        >
+
+                        <span>
+                            I agree to the
+                            <a href="#" class="terms-link">Terms of Service</a>
+                            and
+                            <a href="#" class="terms-link">Privacy Policy</a>.
+                        </span>
+                    </label>
+
+
+                    <!-- Submit -->
+                    <button type="submit" class="auth-submit">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="registerMessage"></p>
+
+                </form>
+
+
+                <div class="auth-divider">
+                    <span>Already part of ElderCare?</span>
+                </div>
+
+                <p class="signup-prompt">
+                    Already have an account?
+                    <a href="login.html">Sign In</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

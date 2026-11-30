@@ -1,0 +1,71 @@
+
+const loginForm = document.getElementById("loginForm");
+const formMessage = document.getElementById("formMessage");
+
+// Hash password using the same method used in registration
+async function hashPassword(password) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hashBuffer))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+// Show / Hide password
+const togglePassword = document.getElementById("togglePassword");
+
+if (togglePassword) {
+    togglePassword.addEventListener("click", function () {
+        const passwordInput = document.getElementById("password");
+
+        passwordInput.type =
+            passwordInput.type === "password" ? "text" : "password";
+    });
+}
+
+loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+
+    try {
+        const users = JSON.parse(localStorage.getItem("elderCareUsers")) || [];
+
+        const user = users.find(user => user.email === email);
+
+        if (!user) {
+            formMessage.textContent = "Account not found. Please register first.";
+            return;
+        }
+
+        const passwordHash = await hashPassword(password);
+
+        if (passwordHash !== user.passwordHash) {
+            formMessage.textContent = "Incorrect password. Please try again.";
+            return;
+        }
+
+        // Save the logged-in user's basic information
+        const currentUser = {
+            fullName: user.fullName,
+            email: user.email,
+            accountType: user.accountType
+        };
+
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+        formMessage.textContent = "Login successful! Redirecting...";
+
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 1000);
+
+    } catch (error) {
+        formMessage.textContent = "Something went wrong. Please try again.";
+        console.error(error);
+    }
+});

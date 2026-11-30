@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ElderCare</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="logo">
+            <span class="logo-icon">E</span>
+            <span>ElderCare</span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#medications" class="nav-link">
+                <span>♧</span> Medications
+            </a>
+
+            <a href="#family" class="nav-link">
+                <span>♡</span> Family
+            </a>
+
+            <a href="#services" class="nav-link">
+                <span>✚</span> Care Services
+            </a>
+
+            <a href="#appointments" class="nav-link">
+                <span>▣</span> Appointments
+            </a>
+        </nav>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav class="sidebar-nav">
+            <a href="#profile" class="nav-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <button class="nav-link logout-btn" id="logoutBtn">
+                <span>↪</span> Log Out
+            </button>
+        </nav>
+
+        <div class="sidebar-help">
+            <div class="help-icon">♡</div>
+            <h4>We're here for you</h4>
+            <p>Need help? Our care team is always ready to assist.</p>
+            <a href="#support">Contact Support</a>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+            <div class="page-name">
+                <span>Workspace</span>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" aria-label="Notifications">♧</button>
+
+                <div class="user-mini">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <div>
+                        <h4 id="topUserName">User</h4>
+                        <span id="topUserType">Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="dashboard-container">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="welcome-tag">YOUR PERSONAL CARE SPACE</span>
+                    <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+                    <p>Let's make today a healthier and happier day.</p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <span>♡</span>
+                </div>
+            </div>
+
+
+            <section class="overview-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">YOUR OVERVIEW</span>
+                        <h2>Care at a glance</h2>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+                        <div class="card-icon mint">✚</div>
+                        <div>
+                            <p>Medication Schedule</p>
+                            <h3>Stay on track</h3>
+                            <span>Manage your daily medications</span>
+                        </div>
+                        <a href="#medications" class="card-arrow">→</a>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="card-icon blue">♡</div>
+                        <div>
+                            <p>Family Connection</p>
+                            <h3>Stay connected</h3>
+                            <span>Keep your loved ones close</span>
+                        </div>
+                        <a href="#family" class="card-arrow">→</a>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="card-icon purple">✚</div>
+                        <div>
+                            <p>Care Services</p>
+                            <h3>We're here to help</h3>
+                            <span>Explore available care services</span>
+                        </div>
+                        <a href="#services" class="card-arrow">→</a>
+                    </article>
+
+                </div>
+            </section>
+
+
+            <div class="dashboard-grid">
+
+              
+<section class="content-panel medication-panel" id="medications">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-subtitle">DAILY HEALTH</span>
+            <h2>Medication Schedule</h2>
+        </div>
+
+        <button class="primary-btn add-medication-btn" id="addMedicationBtn">
+            + Add Medication
+        </button>
+    </div>
+
+    <div class="reminder-settings">
+        <div>
+            <h3>Browser Notifications</h3>
+            <p>Allow notifications to receive medication reminders.</p>
+            <span id="notificationStatus">Notifications are not enabled.</span>
+        </div>
+
+        <button type="button" class="notification-enable-btn" id="enableNotificationsBtn">
+            Enable Notifications
+        </button>
+    </div>
+
+    <div id="reminderBanner" class="reminder-banner" aria-live="polite" hidden></div>
+
+    <div id="medicationList" class="medication-list">
+        <!-- Medication items will appear here -->
+    </div>
+
+    <div id="emptyMedication" class="empty-state">
+        <div class="empty-icon">✚</div>
+        <h3>No medications added yet</h3>
+        <p>Your medication schedule will appear here when you add your medicines.</p>
+    </div>
+
+</section>
+
+
+                <section class="content-panel profile-panel" id="profile">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-subtitle">YOUR ACCOUNT</span>
+                            <h2>My Profile</h2>
+                        </div>
+                    </div>
+
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+
+                    <h3 class="profile-name" id="profileName">User Name</h3>
+                    <p class="profile-type" id="profileType">Member</p>
+
+                    <div class="profile-details">
+                        <div>
+                            <span>Email Address</span>
+                            <strong id="profileEmail">Not available</strong>
+                        </div>
+
+                        <div>
+                            <span>Account Type</span>
+                            <strong id="profileAccountType">Member</strong>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <section class="services-section" id="services">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">PERSONALIZED SUPPORT</span>
+                        <h2>Explore Care Services</h2>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon mint">✚</div>
+                        <h3>Home Healthcare</h3>
+                        <p>Professional healthcare support in the comfort of your home.</p>
+                        <a href="#support">Explore Service →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon blue">♡</div>
+                        <h3>Family Monitoring</h3>
+                        <p>Stay connected with family members and share care updates.</p>
+                        <a href="#family">Explore Service →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon purple">◷</div>
+                        <h3>Medication Reminders</h3>
+                        <p>Keep track of your medicines and daily medication routine.</p>
+                        <a href="#medications">Explore Service →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon orange">!</div>
+                        <h3>Emergency Assistance</h3>
+                        <p>Find important emergency support information when needed.</p>
+                        <a href="#support">Explore Service →</a>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 ElderCare. Made with care, for better living.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
