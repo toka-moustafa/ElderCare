@@ -1,167 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login | ElderCare</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/auth.css">
-
+    <script src="js/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body class="auth-page">
+<main class="auth-container">
 
-    <main class="auth-container">
+    <section class="auth-welcome">
+        <a href="index.html" class="logo auth-logo">
+            <span class="logo-icon">+</span>
+            <span>Elder<span>Care</span></span>
+        </a>
 
-        <section class="auth-welcome">
+        <div class="welcome-content">
+            <span class="auth-label" data-i18n="login.label">WELCOME BACK</span>
 
-            <a href="index.html" class="logo auth-logo">
-                <span class="logo-icon">+</span>
-                <span>Elder<span>Care</span></span>
-            </a>
+            <h1>
+                <span class="line1" data-i18n="login.h1a">Care begins with</span>
+                <span data-i18n="login.h1b">connection.</span>
+            </h1>
 
-            <div class="welcome-content">
+            <p data-i18n="login.p">Your care journey continues here. Stay connected with the people and services that make everyday care easier.</p>
 
-                <span class="auth-label">WELCOME BACK</span>
+            <div class="welcome-note">
+                <span>♡</span>
+                <div>
+                    <strong data-i18n="login.note.t">Because every moment matters.</strong>
+                    <small data-i18n="login.note.d">Supporting care, one day at a time.</small>
+                </div>
+            </div>
+        </div>
 
-                <h1>
-                    Care begins with
-                    <span>connection.</span>
-                </h1>
+        <div class="welcome-decoration decoration-a"></div>
+        <div class="welcome-decoration decoration-b"></div>
 
-                <p>
-                    Your care journey continues here.
-                    Stay connected with the people and services
-                    that make everyday care easier.
-                </p>
+        <p class="welcome-footer" data-i18n="foot.rights">© 2026 ElderCare. All rights reserved.</p>
+    </section>
 
-                <div class="welcome-note">
-                    <span>♡</span>
-                    <div>
-                        <strong>Because every moment matters.</strong>
-                        <small>Supporting care, one day at a time.</small>
+    <section class="auth-form-section">
+
+        <div class="page-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+        </div>
+
+        <div class="auth-form-wrapper">
+
+            <a href="index.html" class="back-home" data-i18n="auth.back">← Back to Home</a>
+
+            <div class="form-heading">
+                <span class="section-label" data-i18n="login.account">YOUR ACCOUNT</span>
+                <h2 data-i18n="login.title">Welcome Back!</h2>
+                <p data-i18n="login.sub">Please enter your details to sign in.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email" data-i18n="auth.email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required
+                           data-i18n-placeholder="auth.emailPh" placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="auth.password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required
+                               data-i18n-placeholder="auth.passPh" placeholder="Enter your password">
+                        <button type="button" class="toggle-password" id="togglePassword"
+                                data-i18n="auth.show">Show</button>
                     </div>
                 </div>
 
-            </div>
+                <div class="form-options">
+                    <label class="remember-option">
+                        <input type="checkbox" name="remember">
+                        <span data-i18n="auth.remember">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link" data-i18n="auth.forgot">Forgot Password?</a>
+                </div>
 
-            <div class="welcome-decoration decoration-a"></div>
-            <div class="welcome-decoration decoration-b"></div>
+                <button type="submit" class="auth-submit">
+                    <span data-i18n="auth.signIn">Sign In</span><span>→</span>
+                </button>
 
-            <p class="welcome-footer">
-                © 2026 ElderCare. All rights reserved.
+                <p class="form-message" id="formMessage"></p>
+            </form>
+
+            <div class="auth-divider"><span data-i18n="auth.newTo">New to ElderCare?</span></div>
+
+            <p class="signup-prompt">
+                <span data-i18n="auth.noAccount">Don't have an account?</span>
+                <a href="register.html" data-i18n="auth.createLink">Create Account</a>
             </p>
+        </div>
+    </section>
 
-        </section>
+</main>
 
-
-        <section class="auth-form-section">
-
-            <div class="auth-form-wrapper">
-
-                <a href="index.html" class="back-home">
-                    ← Back to Home
-                </a>
-
-                <div class="form-heading">
-                    <span class="section-label">YOUR ACCOUNT</span>
-
-                    <h2>Welcome Back!</h2>
-
-                    <p>
-                        Please enter your details to sign in.
-                    </p>
-                </div>
-
-
-                <form id="loginForm">
-
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="password">Password</label>
-
-                        <div class="password-wrapper">
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Enter your password"
-                                autocomplete="current-password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                class="toggle-password"
-                                id="togglePassword"
-                                aria-label="Show password"
-                            >
-                                Show
-                            </button>
-
-                        </div>
-                    </div>
-
-
-                    <div class="form-options">
-
-                        <label class="remember-option">
-                            <input type="checkbox" name="remember">
-                            <span>Remember me</span>
-                        </label>
-
-                        <a href="#" class="forgot-link">
-                            Forgot Password?
-                        </a>
-
-                    </div>
-
-
-                    <button type="submit" class="auth-submit">
-                        Sign In <span>→</span>
-                    </button>
-
-                    <p class="form-message" id="formMessage"></p>
-
-                </form>
-
-
-                <div class="auth-divider">
-                    <span>New to ElderCare?</span>
-                </div>
-
-                <p class="signup-prompt">
-                    Don't have an account?
-                    <a href="register.html">Create Account</a>
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <script src="js/login.js"></script>
-
+<script src="js/i18n.js"></script>
+<script src="js/login.js"></script>
 </body>
 </html>
