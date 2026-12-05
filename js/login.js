@@ -33,10 +33,23 @@ loginForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("password").value;
 
     try {
-        const users = JSON.parse(localStorage.getItem("elderCareUsers")) || [];
+    const users = JSON.parse(localStorage.getItem("elderCareUsers")) || [];
 
-        const user = users.find(user => user.email === email);
+// Make sure every old account has a unique ID
+let usersUpdated = false;
 
+users.forEach(account => {
+    if (!account.id) {
+        account.id = crypto.randomUUID();
+        usersUpdated = true;
+    }
+});
+
+if (usersUpdated) {
+    localStorage.setItem("elderCareUsers", JSON.stringify(users));
+}
+
+const user = users.find(user => user.email === email);
         if (!user) {
             formMessage.textContent = "Account not found. Please register first.";
             return;
@@ -50,11 +63,13 @@ loginForm.addEventListener("submit", async function (event) {
         }
 
         // Save the logged-in user's basic information
-        const currentUser = {
-            fullName: user.fullName,
-            email: user.email,
-            accountType: user.accountType
-        };
+      const currentUser = {
+    id: user.id,
+    fullName: user.fullName,
+    email: user.email,
+    phone: user.phone,
+    accountType: user.accountType
+};
 
         localStorage.setItem("currentUser", JSON.stringify(currentUser));
 

@@ -1,12 +1,10 @@
-
 const registerForm = document.getElementById("registerForm");
 const registerMessage = document.getElementById("registerMessage");
 
-// Hash password using SHA-256
-async function hashPassword(password) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(password);
+const t = key => window.ElderCareI18n ? window.ElderCareI18n.t(key) : key;
 
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
     const hashBuffer = await crypto.subtle.digest("SHA-256", data);
 
     return Array.from(new Uint8Array(hashBuffer))
@@ -17,11 +15,14 @@ async function hashPassword(password) {
 // Show / Hide password
 document.querySelectorAll("[data-target]").forEach(button => {
     button.addEventListener("click", function () {
-        const input = document.getElementById(
-            this.getAttribute("data-target")
-        );
+        const input = document.getElementById(this.getAttribute("data-target"));
+        const willShow = input.type === "password";
 
-        input.type = input.type === "password" ? "text" : "password";
+        input.type = willShow ? "text" : "password";
+
+        const key = willShow ? "auth.hide" : "auth.show";
+        this.dataset.i18n = key;
+        this.textContent = t(key);
     });
 });
 
@@ -37,51 +38,61 @@ registerForm.addEventListener("submit", async function (event) {
     const terms = document.getElementById("terms").checked;
 
     if (password.length < 8) {
-        registerMessage.textContent = "Password must be at least 8 characters.";
+        registerMessage.textContent = t("reg.errPass8");
         return;
     }
 
     if (password !== confirmPassword) {
-        registerMessage.textContent = "Passwords do not match.";
+        registerMessage.textContent = t("reg.errMatch");
         return;
     }
 
     if (!accountType) {
-        registerMessage.textContent = "Please select an account type.";
+        registerMessage.textContent = t("reg.errType");
         return;
     }
 
     if (!terms) {
-        registerMessage.textContent = "Please accept the terms.";
+        registerMessage.textContent = t("reg.errTerms");
         return;
     }
 
     try {
         const users = JSON.parse(localStorage.getItem("elderCareUsers")) || [];
 
-        const existingUser = users.find(user => user.email === email);
+        // Add IDs to old accounts that do not have one
+        let usersUpdated = false;
 
-        if (existingUser) {
-            registerMessage.textContent = "This email is already registered.";
+        users.forEach(user => {
+            if (!user.id) {
+                user.id = crypto.randomUUID();
+                usersUpdated = true;
+            }
+        });
+
+        if (usersUpdated) {
+            localStorage.setItem("elderCareUsers", JSON.stringify(users));
+        }
+
+        if (users.find(user => user.email === email)) {
+            registerMessage.textContent = t("reg.errExists");
             return;
         }
 
         const passwordHash = await hashPassword(password);
 
-        const newUser = {
+        users.push({
+            id: crypto.randomUUID(),
             fullName,
             email,
             phone,
             accountType,
             passwordHash
-        };
-
-        users.push(newUser);
+        });
 
         localStorage.setItem("elderCareUsers", JSON.stringify(users));
 
-        registerMessage.textContent = "Account created successfully! Redirecting to login...";
-
+        registerMessage.textContent = t("reg.ok");
         registerForm.reset();
 
         setTimeout(() => {
@@ -89,7 +100,7 @@ registerForm.addEventListener("submit", async function (event) {
         }, 1500);
 
     } catch (error) {
-        registerMessage.textContent = "Something went wrong. Please try again.";
+        registerMessage.textContent = t("reg.error");
         console.error(error);
     }
 });
