@@ -51,6 +51,10 @@ registerForm.addEventListener("submit", async function (event) {
         registerMessage.textContent = t("reg.errType");
         return;
     }
+        if (!["senior", "family", "caregiver"].includes(accountType)) {
+        registerMessage.textContent = t("reg.errType");
+        return;
+    }
 
     if (!terms) {
         registerMessage.textContent = t("reg.errTerms");

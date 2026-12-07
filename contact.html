@@ -30,7 +30,7 @@
 
         <div class="nav-links" id="navLinks">
             <a href="index.html#home" data-i18n="nav.home">Home</a>
-            <a href="index.html#about" data-i18n="nav.about">About Us</a>
+            <a href="about.html" data-i18n="nav.about">About Us</a>
             <a href="services.html" data-i18n="nav.services">Services</a>
             <a href="index.html#how-it-works" data-i18n="nav.how">How It Works</a>
             <a href="index.html#why-us" data-i18n="nav.why">Why ElderCare</a>
@@ -104,15 +104,23 @@
             <aside class="contact-side">
 
                 <div class="contact-card emergency-card">
-                    <div class="service-icon emergency-icon">!</div>
-                    <h3 data-i18n="contact.emerg.t">In an emergency</h3>
-                    <p data-i18n="contact.emerg.d">If someone is in danger, don't wait for a reply. Call the emergency number right away.</p>
-                    <ul class="emergency-list">
-                        <li><span data-i18n="contact.emerg.amb">Ambulance</span> <strong dir="ltr">123</strong></li>
-                        <li><span data-i18n="contact.emerg.police">Police</span> <strong dir="ltr">122</strong></li>
-                        <li><span data-i18n="contact.emerg.fire">Fire department</span> <strong dir="ltr">180</strong></li>
-                    </ul>
-                </div>
+                  <div class="call-grid">
+    <a class="call-btn" href="tel:123" data-i18n-aria="sos.call.amb" aria-label="Call ambulance">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚑</span>
+        <span data-i18n="contact.emerg.amb">Ambulance</span>
+    </a>
+    <a class="call-btn police" href="tel:122" data-i18n-aria="sos.call.police" aria-label="Call police">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚓</span>
+        <span data-i18n="contact.emerg.police">Police</span>
+    </a>
+    <a class="call-btn fire" href="tel:180" data-i18n-aria="sos.call.fire" aria-label="Call fire department">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚒</span>
+        <span data-i18n="contact.emerg.fire">Fire department</span>
+    </a>
+</div>
 
                 <div class="contact-card">
                     <h3 data-i18n="contact.hours.t">Support hours</h3>
@@ -129,6 +137,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
 <script src="js/contact.js"></script>
 <script src="js/main.js"></script>
 </body>

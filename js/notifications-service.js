@@ -75,6 +75,36 @@
     broadcast();
     return item;
   }
+    // إشعار من النظام (Admin فقط)
+  function addSystem(data) {
+    const type = String(C.getCurrentAccountType() || "").toLowerCase();
+
+    if (type !== "admin") throw new Error("err.noAccess");
+
+    const seniorEmail = String(data.seniorEmail || "").toLowerCase().trim();
+    if (!seniorEmail) throw new Error("err.noAccess");
+
+    const item = {
+      id: createId(),
+      seniorEmail,
+      type: TYPES.includes(data.type) ? data.type : "system",
+      titleKey: String(data.titleKey || ""),
+      bodyKey: String(data.bodyKey || ""),
+      params: data.params && typeof data.params === "object" ? data.params : {},
+      location: null,
+      createdBy: me(),
+      createdAt: new Date().toISOString(),
+      readBy: []
+    };
+
+    const list = getAll();
+    list.push(item);
+
+    if (!S.write(KEY, list)) throw new Error("err.save");
+
+    broadcast();
+    return item;
+  }
 
   // الإشعارات اللي المستخدم الحالي مسموح له يشوفها
   function getMine() {

@@ -75,8 +75,13 @@ const user = users.find(user => user.email === email);
 
         formMessage.textContent = "Login successful! Redirecting...";
 
-        setTimeout(() => {
-            window.location.href = "dashboard.html";
+             setTimeout(() => {
+            const type = String(user.accountType || "").toLowerCase();
+
+            window.location.href =
+                type === "admin" ? "admin.html" :
+                type === "senior" ? "senior.html" :
+                "dashboard.html";
         }, 1000);
 
     } catch (error) {
