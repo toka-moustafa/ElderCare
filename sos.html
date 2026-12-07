@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="./css/theme.css">
 </head>
 
-<body data-roles="senior,family,caregiver">
+<body data-roles="senior,family,caregiver" data-no-sos-fab>
 
 <div class="app-shell">
 
@@ -47,33 +47,43 @@
         </section>
 
         <!-- اتصال مباشر بالطوارئ -->
-        <section class="call-section">
-            <h2 data-i18n="sos.callTitle">Call for help now</h2>
+   <section class="call-section">
+    <h2 data-i18n="sos.callTitle">Call for help now</h2>
 
-            <div class="call-grid">
-                <a class="call-btn" href="tel:123">
-                    <span data-i18n="contact.emerg.amb">Ambulance</span>
-                    <strong dir="ltr">123</strong>
-                </a>
-                <a class="call-btn" href="tel:122">
-                    <span data-i18n="contact.emerg.police">Police</span>
-                    <strong dir="ltr">122</strong>
-                </a>
-                <a class="call-btn" href="tel:180">
-                    <span data-i18n="contact.emerg.fire">Fire department</span>
-                    <strong dir="ltr">180</strong>
-                </a>
-            </div>
+    <div class="call-grid">
+        <a class="call-btn" href="tel:123" data-i18n-aria="sos.call.amb" aria-label="Call ambulance">
+            <span class="call-phone" aria-hidden="true">📞</span>
+            <span class="call-emoji" aria-hidden="true">🚑</span>
+            <span data-i18n="contact.emerg.amb">Ambulance</span>
+        </a>
+        <a class="call-btn police" href="tel:122" data-i18n-aria="sos.call.police" aria-label="Call police">
+            <span class="call-phone" aria-hidden="true">📞</span>
+            <span class="call-emoji" aria-hidden="true">🚓</span>
+            <span data-i18n="contact.emerg.police">Police</span>
+        </a>
+        <a class="call-btn fire" href="tel:180" data-i18n-aria="sos.call.fire" aria-label="Call fire department">
+            <span class="call-phone" aria-hidden="true">📞</span>
+            <span class="call-emoji" aria-hidden="true">🚒</span>
+            <span data-i18n="contact.emerg.fire">Fire department</span>
+        </a>
+    </div>
 
-            <p class="sos-note" data-i18n="sos.warn">Your SOS alert notifies the family members connected to your account. It does not contact emergency services. In a real emergency, call 123 first.</p>
-        </section>
+    <p class="sos-note" data-i18n="sos.warn">...</p>
+</section>
 
         <!-- زرار SOS (لكبير السن فقط) -->
-        <section class="sos-panel" id="seniorSos" hidden>
-            <button type="button" class="sos-btn" id="sosBtn" aria-describedby="sosHint">SOS</button>
-            <p class="sos-hint" id="sosHint" data-i18n="sos.btnHint">Press if you need help. You will have 5 seconds to cancel.</p>
-            <div class="sos-result" id="sosResult" aria-live="assertive" hidden></div>
-        </section>
+      <section class="sos-panel" id="seniorSos" hidden>
+    <div class="sos-demo">
+        <button type="button" class="sos-btn" id="sosBtn" aria-describedby="sosHint">SOS</button>
+        <span class="tap-hand" aria-hidden="true">👆</span>
+    </div>
+    <p class="sos-hint" id="sosHint" data-i18n="sos.btnHint">Press if you need help. You will have 5 seconds to cancel.</p>
+
+    <div class="sos-help">
+        <button type="button" class="speak-btn" data-speak="senior.t.sos.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+        <button type="button" class="guide-btn" data-guide="sos" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+    </div>
+</section>
 
         <!-- جهات الاتصال -->
         <section class="appointments-section sos-block">
@@ -106,20 +116,15 @@
     </main>
 </div>
 
-<!-- العد التنازلي -->
-<div class="sos-overlay" id="sosOverlay" role="alertdialog" aria-modal="true" aria-labelledby="cdTitle" hidden>
-    <div class="sos-dialog">
-        <h2 id="cdTitle" data-i18n="sos.countdownTitle">Sending SOS alert in</h2>
-        <div class="sos-count" id="sosCount">5</div>
-        <p data-i18n="sos.countdownSub">Tap cancel if this was a mistake.</p>
-        <button type="button" class="sos-cancel" id="sosCancel" data-i18n="sos.cancel">Cancel</button>
-    </div>
-</div>
+
 
 <script src="./js/i18n.js"></script>
+<script src="./js/access.js"></script>
 <script src="./js/storage.js"></script>
 <script src="./js/connections.js"></script>
 <script src="./js/notifications-service.js"></script>
+<script src="./js/sos-core.js"></script>
+<script src="./js/guide.js"></script>
 <script src="./js/auth-guard.js"></script>
 <script src="./js/sos.js"></script>
 </body>

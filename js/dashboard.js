@@ -16,7 +16,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const accountType = String(currentUser.accountType || "").toLowerCase().trim();
     const currentEmail = String(currentUser.email || "").toLowerCase().trim();
-
+    if (accountType === "admin") {
+        window.location.replace("admin.html");
+        return;
+    }
     const usersKey = "elderCareUsers";
     const connectionsKey = "elderCareFamilyConnections";
 

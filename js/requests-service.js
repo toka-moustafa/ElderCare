@@ -1,4 +1,9 @@
 // js/requests-service.js
+  const SERVICE_KEYS = {
+    "home-nursing": "svc.homeNursing", "med-delivery": "svc.medDelivery",
+    "doctor-visit": "svc.doctorVisit", "physio": "svc.physio",
+    "lab-tests": "svc.lab", "companion": "svc.companion"
+  };
 (function () {
   const S = window.ElderCareStorage;
   const C = window.ElderCareConnections;
@@ -103,6 +108,51 @@
     return list[index];
   }
 
+    function isAdmin() {
+    return String(C.getCurrentAccountType() || "").toLowerCase() === "admin";
+  }
+
+  // كل الطلبات (للـ Admin بس)
+  function getAllForAdmin() {
+    if (!isAdmin()) throw new Error("err.noAccess");
+    return getAll();
+  }
+
+  // تغيير حالة طلب (للـ Admin بس) وإبلاغ صاحب الطلب والعائلة
+  function setStatus(id, status) {
+    if (!isAdmin()) throw new Error("err.noAccess");
+    if (!STATUSES.includes(status)) throw new Error("err.service");
+
+    const list = getAll();
+    const index = list.findIndex(r => r.id === id);
+
+    if (index === -1) throw new Error("err.notFound");
+
+    list[index] = {
+      ...list[index],
+      status,
+      updatedAt: new Date().toISOString()
+    };
+
+    if (!S.write(KEY, list)) throw new Error("err.save");
+
+    try {
+      window.ElderCareNotifications?.addSystem({
+        seniorEmail: list[index].seniorEmail,
+        type: "request",
+        titleKey: "notif.status.t",
+        bodyKey: "notif.status.b",
+        params: {
+          serviceKey: SERVICE_KEYS[list[index].service] || "svc.title",
+          statusKey: "req.status." + status
+        }
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    return list[index];
+  }
   window.ElderCareRequests = {
     SERVICES, STATUSES, getMyRequests, addRequest, cancelRequest
   };
